@@ -29,7 +29,7 @@ if (isset($_GET['logout'])) {
     </div>
 
     <style>
-        /* Reset & base */
+        
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Arial', sans-serif;
@@ -40,7 +40,7 @@ if (isset($_GET['logout'])) {
             height: 100vh;
         }
 
-        /* Card container */
+        
         .card {
             background: #fff;
             padding: 40px 30px;
