@@ -20,72 +20,26 @@ if (isset($_GET['logout'])) {
 <head>
     <meta charset="UTF-8">
     <title>Welcome</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-    <div class="card">
-        <h1>Welcome, <?= htmlspecialchars($_SESSION['username']); ?>!</h1>
-        
-        <a href="welcome.php?logout=1" class="logout-btn">Logout</a>
+<body class="min-h-screen flex items-center justify-center bg-gray-300">
+
+    <div class="bg-white p-10 rounded-xl shadow-2xl text-center w-[90%] max-w-md">
+
+        <h1 class="text-2xl font-bold text-gray-800 mb-6">
+            Welcome, <?= htmlspecialchars($_SESSION['username']); ?>!
+        </h1>
+
+        <a href="welcome.php?logout=1"
+           class="block w-full py-3 bg-rose-600 text-white text-lg font-bold
+                  rounded-lg hover:bg-rose-700 transition active:scale-95">
+            Logout
+        </a>
+
     </div>
-
-    <style>
-        
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Arial', sans-serif;
-            background: #f0f2f5;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-        }
-
-        
-        .card {
-            background: #fff;
-            padding: 40px 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            text-align: center;
-            width: 90%;
-            max-width: 400px;
-        }
-
-        h1 {
-            margin-bottom: 20px;
-            font-size: 1.8rem;
-            color: #333;
-        }
-
-        p {
-            margin-bottom: 30px;
-            color: #555;
-        }
-
-        a.logout-btn {
-            display: inline-block;
-            width: 100%;
-            padding: 12px;
-            background-color: #f21852ff;
-            color: #fff;
-            font-size: 1.1em;
-            font-weight: bold;
-            border-radius: 6px;
-            text-decoration: none;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        a.logout-btn:hover {
-            background-color: #b00000ff;
-        }
-
-        @media (max-width: 400px) {
-            h1 { font-size: 1.5rem; }
-            p { font-size: 0.9rem; }
-            a.logout-btn { padding: 10px 20px; font-size: 0.9rem; }
-        }
-    </style>
 
 </body>
 </html>

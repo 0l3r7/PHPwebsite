@@ -29,150 +29,66 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 ?>
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
   <title>Login</title>
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Tailwind import -->
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
+<body class="min-h-screen flex items-center justify-center bg-gray-300">
 
-<body>
+  <form method="post"
+        action="<?= htmlspecialchars($_SERVER["PHP_SELF"]); ?>"
+        class="bg-white shadow-lg w-full max-w-sm p-8 rounded-xl shadow-2xl flex flex-col">
 
+    <h2 class="text-3xl font-extrabold text-blue-600 text-center mb-6">
+      Login
+    </h2>
 
+    <?php if (!empty($error)): ?>
+      <p class="text-red-500 text-sm text-center mb-4">
+        <?= $error ?>
+      </p>
+    <?php endif; ?>
 
-  <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
+    <input
+      name="username"
+      placeholder="Username"
+      required
+      class="w-full mb-4 px-4 py-3 border border-gray-300 rounded-lg
+             focus:outline-none focus:ring-2 focus:ring-blue-500
+             focus:border-blue-500 transition">
 
-    <h2 class="title">Login</h2>
-
-    <?php if (!empty($error)) echo "<p style='color:red'>$error</p>"; ?>
-
-    <input name="username" placeholder="Username" required><br><br>
-    <input type="password" name="password" placeholder="Password" required>
-
-    <div class="forgot-container">
-        <a href="forgotPassword.php">Forgot Password?</a>
+    <!-- password input
+      -->
+    <input
+      type="password"
+      name="password"
+      placeholder="Password"
+      required
+      class="w-full mb-3 px-4 py-3 border border-gray-300 rounded-lg
+             focus:outline-none focus:ring-2 focus:ring-blue-500
+             focus:border-blue-500 transition">
+    
+    <!-- forgot pasword link -->
+    <div class="text-right mb-6">
+      <a href="forgotPassword.php"
+         class="text-sm text-blue-600 hover:underline active:scale-95">
+        Forgot Password?
+      </a>
     </div>
-    <button name="login">Login</button>
 
+    <button
+      name="login"
+      class="w-full bg-blue-600 text-white py-3 rounded-lg
+             font-semibold text-lg hover:bg-blue-700 transition active:scale-95">
+      Login
+    </button>
 
   </form>
 
-<style>
-    body {
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-        background: #f0f2f5; /* FB-like background */
-        margin: 0;
-    }
-
-  
-    form {
-        background-color: #fff; /* solid white card */
-        padding: 2em 2.5em;
-        border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        width: 360px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-  
-    .title {
-        text-align: center;
-        font-size: 2em;
-        font-weight: bold;
-        color: #1877f2; /* FB blue */
-        margin-bottom: 1.5em;
-    }
-
-
-    input {
-        width: 100%;
-        padding: 12px 15px;
-        
-        border: 1px solid #ccd0d5;
-        border-radius: 6px;
-        font-size: 1em;
-        transition: all 0.2s ease;
-    }
-
-
-    input:hover {
-        border-color: #1877f2;
-        box-shadow: 0 0 5px rgba(24, 119, 242, 0.3);
-    }
-
-
-    input:focus {
-        outline: none;
-        border-color: #1877f2;
-        box-shadow: 0 0 5px rgba(24, 119, 242, 0.5);
-        background-color: #f0f8ff;
-    }
-
-
-    .forgot-container {
-        width: 100%;
-        display: flex;
-        justify-content: flex-end; 
-        margin-bottom: 20px; 
-    }
-
-    .forgot-container a {
-        font-size: 0.9em;
-        color: #1877f2;
-        text-decoration: none;
-        transition: color 0.2s ease;
-    }
-
-    .forgot-container a:hover {
-        text-decoration: underline;
-        color: #165ec9;
-    }
-
-
-    button {
-        width: 100%;
-        padding: 12px;
-        background-color: #1877f2;
-        color: #fff;
-        font-size: 1.1em;
-        font-weight: bold;
-        border: none;
-        border-radius: 6px;
-        cursor: pointer;
-        transition: background 0.2s ease;
-        margin-top: 5px;
-    }
-
-    button:hover {
-        background-color: #165ec9;
-    }
-
-    .error {
-        color: red;
-        margin-bottom: 1em;
-        text-align: center;
-        font-size: 0.9em;
-    }
-
-
-
-
-    @media (max-width: 400px) {
-        form {
-            width: 90%;
-            padding: 1.5em;
-        }
-    }
-</style>
-
-
-
 </body>
-
 </html>
